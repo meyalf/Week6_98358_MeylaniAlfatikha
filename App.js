@@ -1,58 +1,34 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
-import Counter from './Counter';
-import Profile from './Profile';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { CustomTextInput, NIMInput } from "./input";
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  const [inputNama, setInputNama] = useState('');
-  const [displayNama, setDisplayNama] = useState('Anonymous');
-  const [displayUmur, setDisplayUmur] = useState(0);
+  const [name, setName] = useState("");
+  const [nim, setNim] = useState("");
 
-  const handleIncrement = () => {
-    setCount(count + 1);
+  const handleChangeMyName = (value) => {
+    setName(value);
   };
 
-  const handleDecrement = () => {
-    setCount(count - 1);
-  };
-
-  const handlePassValue = () => {
-    setDisplayNama(inputNama !== '' ? inputNama : 'Anonymous');
-    setDisplayUmur(count);
+  const handleChangeMyNim = (value) => {
+    setNim(value);
   };
 
   return (
     <View style={styles.container}>
-      <Profile nama={displayNama} umur={displayUmur} />
-      <Counter
-        value={count}
-        handleDecrement={handleDecrement}
-        handleIncrement={handleIncrement}
-        handlePassValue={handlePassValue}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Input your name here"
-        value={inputNama}
-        onChangeText={(text) => setInputNama(text)}
-      />
+      <Text>{name} - {nim}</Text>
+      <CustomTextInput input={name} onChange={handleChangeMyName} />
+      <NIMInput input={nim} onChange={handleChangeMyNim} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 8,
-    width: 200,
-    marginTop: 10,
+    gap: 8,
   },
 });
